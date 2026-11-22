@@ -16,18 +16,11 @@ apply plugin: 'signing'
 
 publishing {
     repositories {
+        // Local file repository used to build the bundle for manual upload
+        // to https://central.sonatype.com/publishing/deployments (see task generateCentralBundle).
         maven {
-            url = "https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/"
-            // url = "https://s01.oss.sonatype.org/service/local/staging/deploy/maven2/"
-            credentials {
-                // Place this two variable with the correct values in your
-                // <Gradle-User-Home>/gradle.properties
-                //  ossrhUsername=ID
-                //  ossrhPassword=TOKEN
-                //
-                username = findProperty("ossrhUsername")
-                password = findProperty("ossrhPassword")
-            }
+            name = 'staging'
+            url = layout.buildDirectory.dir('staging-deploy')
         }
     }
     publications {
@@ -104,5 +97,30 @@ publishing {
 signing {
     sign publishing.publications.jSVGIcon
    // sign publishing.publications.relocation
+}
+
+// Remove old content, otherwise artifacts of previous versions end up in the bundle.
+tasks.register('cleanStagingDeploy', Delete) {
+    delete layout.buildDirectory.dir('staging-deploy')
+}
+
+tasks.named('publishJSVGIconPublicationToStagingRepository') {
+    dependsOn 'cleanStagingDeploy'
+}
+
+/**
+ * Creates build/distributions/publishBuild-<version>-bundle.zip
+ * for manual upload at https://central.sonatype.com/publishing/deployments
+ */
+tasks.register('generateCentralBundle', Zip) {
+    group = 'publishing'
+    description = 'Creates a bundle zip for manual upload to Maven Central Portal.'
+    dependsOn 'publishJSVGIconPublicationToStagingRepository'
+    from layout.buildDirectory.dir('staging-deploy')
+    archiveFileName = "${project.name}-${project.version}-bundle.zip"
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+
+    // Exclude maven-metadata.xml files to prevent Central validation errors
+    exclude '**/maven-metadata*'
 }
 
