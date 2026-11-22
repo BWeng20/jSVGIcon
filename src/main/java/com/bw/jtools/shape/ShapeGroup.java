@@ -101,9 +101,20 @@ public final class ShapeGroup extends AbstractShape
 		}
 	}
 
+	/**
+	 * Forces the filter buffers to be painted again on the next paint.
+	 * Needed if children changed, e.g. their visibility.
+	 */
+	public void invalidateBuffers()
+	{
+		bufferAft_ = null;
+	}
+
 	@Override
 	public void paint(Context ctx)
 	{
+		if (!visible_)
+			return;
 		if (filter_ == null)
 		{
 			paintInternal(ctx);

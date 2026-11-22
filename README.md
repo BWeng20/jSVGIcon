@@ -17,13 +17,13 @@ The library is available as maven artifact.
 <dependency>
  <groupId>io.github.bweng20</groupId>
  <artifactId>jSVGIcon</artifactId>
- <version>1.6</version>
+ <version>1.7</version>
 </dependency>
 ```
 
 #### Gradle
 ```
-implementation 'io.github.bweng20:jSVGIcon:1.6'
+implementation 'io.github.bweng20:jSVGIcon:1.7'
 ```
 
 The artifact has different classifier.
@@ -90,7 +90,7 @@ Converted and drawn with jSVGIcon:<br>
 ![Example_Flag_of_San_Marino.png](doc%2FExample_Flag_of_San_Marino.png) ![Example_Flag_of_San_Marino.png](doc%2FExample_Flag_of_San_Marino_small.png)<br>
 <sub>(not scalable) screenshots of the Painter in different scales </sub> 
 
-The conversion results in 323 different "StyledShapes". Means each shape can also have a transformation, stroke, fill-paint and a clipping region. 
+The conversion results in more than 320 different "StyledShapes". Means each shape can also have a transformation, stroke, fill-paint and a clipping region. 
 So the actual amount of Java2D-primitives is a bit higher.
 
 On my 10 years old computer the shapes are drawn in ~20ms for both sizes.
@@ -148,6 +148,30 @@ Clearly it's possible to execute Scripts with the Script-API, but this would be 
 
 This project includes a tiny animation-framework that supports programmatic animations to support
 animated widgets. See the Clock-example below. 
+
+#### Variants
+
+An optional feature to switch between alternative versions of a part of the drawing, e.g. the states of a button.
+The variants are found by their id. With the default pattern the id is "_target_._variant_":
+
+```xml
+<g id="play">
+  <g id="play.normal">  ... </g>
+  <g id="play.hover">   ... </g>
+  <g id="play.pressed"> ... </g>
+</g>
+```
+
+```java
+AbstractShape shape = SVGConverter.convert(in);
+ShapeVariants variants = new ShapeVariants(shape);   // Only "normal" is visible now.
+variants.select("play", "pressed");                  // Shows "play.pressed".
+variants.select("play", "selected-hover", "hover");  // First existing variant, else "normal".
+```
+
+Other id formats can be used with a regular expression, with the named groups "target" and "variant"
+(or groups 1 and 2): `new ShapeVariants(shape, Pattern.compile("(.+)--(.+)"), "off")`.
+Hidden variants still count for the bounds, so switching doesn't change the size of the drawing.
 
 ### A word about off-screen-images
 

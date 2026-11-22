@@ -32,6 +32,7 @@ public class Context
 	 */
 	public static Paint debugPaint_ = Color.RED;
 
+	public static Object renderingHint_StrokeControl_ = RenderingHints.VALUE_STROKE_PURE;
 	public static Object renderingHint_Antialias_ = RenderingHints.VALUE_ANTIALIAS_ON;
 	public static Object renderingHint_FractionalMetrics_ =	RenderingHints.VALUE_FRACTIONALMETRICS_ON;
 
@@ -151,13 +152,14 @@ public class Context
 
 	/**
 	 * Sets rendering hints.
+	 * Needs to be done by the caller on top of its Graphic processing.
 	 */
 	public static void initGraphics(Graphics2D g2d)
 	{
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, Context.renderingHint_Antialias_);
 		g2d.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, Context.renderingHint_FractionalMetrics_);
+		g2d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, Context.renderingHint_StrokeControl_);
 	}
-
 
 	/**
 	 * Translates special paints to values and handled gray-mode.

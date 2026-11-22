@@ -4,7 +4,7 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 
 /**
- * A abstract base for shapes.
+ * An abstract base for shapes.
  */
 public abstract class AbstractShape
 {
@@ -64,6 +64,33 @@ public abstract class AbstractShape
 	public void setClippingEnabled(boolean enableClipping)
 	{
 		this.enableClipping_ = enableClipping;
+	}
+
+	/**
+	 * If false, the shape is not painted.
+	 */
+	protected boolean visible_ = true;
+
+	/**
+	 * Gives the visibility of the shape.
+	 *
+	 * @return true if the shape is painted.
+	 */
+	public boolean isVisible()
+	{
+		return visible_;
+	}
+
+	/**
+	 * Shows or hides the shape.<br>
+	 * Hidden shapes still count for {@link #getTransformedBounds()}, so the layout stays stable
+	 * if shapes are switched, e.g. by {@link ShapeVariants}.
+	 *
+	 * @param visible If false, the shape is not painted.
+	 */
+	public void setVisible(boolean visible)
+	{
+		this.visible_ = visible;
 	}
 
 	public abstract AbstractShape getShapeById(String id);

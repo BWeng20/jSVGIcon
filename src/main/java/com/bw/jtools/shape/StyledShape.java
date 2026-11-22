@@ -78,6 +78,8 @@ public final class StyledShape extends AbstractShape
 	@Override
 	public void paint(Context ctx)
 	{
+		if (!visible_)
+			return;
 		Shape orgClip = null;
 
 		final Graphics2D g3D = ctx.g2D_;

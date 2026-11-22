@@ -43,6 +43,7 @@ dependencies {
     compileOnly libs.openide.util
     testImplementation libs.junit.api
     testRuntimeOnly libs.junit.engine
+    testRuntimeOnly libs.junit.launcher
 }
 
 sourceSets {
