@@ -198,6 +198,17 @@ public final class ShapeGroup extends AbstractShape
 	}
 
 	/**
+	 * Gets the clipping shape of this group.
+	 * It is in the coordinates of the parent: the transformation of this group doesn't apply to it.
+	 *
+	 * @return The clipping shape or null if the group has none.
+	 */
+	public Shape getClipping()
+	{
+		return clipping_;
+	}
+
+	/**
 	 * Get bounds of the transformed shape including stroke-width.
 	 */
 	@Override

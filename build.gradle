@@ -1,5 +1,5 @@
 group = "io.github.bweng20"
-version="1.7"
+version="1.7.1"
 
 subprojects {
     apply plugin: 'java'
